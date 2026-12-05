@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Baixe o +Tennis</title>
+  <meta name="description" content="Baixe o +Tennis grátis: parceiros para jogar, torneios, quadras, professores e ranking ELO em esportes de raquete.">
+  <meta name="theme-color" content="#6D4AFF">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://www.maistennis.com.br/baixar">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="+Tennis">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Baixe o +Tennis">
+  <meta property="og:description" content="Parceiros para jogar, torneios, quadras, professores e ranking ELO. Grátis na App Store e no Google Play.">
+  <meta property="og:url" content="https://www.maistennis.com.br/baixar">
+  <meta property="og:image" content="https://www.maistennis.com.br/assets/logo-roxo.png">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/novo-home.css">
+  <style>
+    .baixar{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px 0}
+    .baixar img.logo{display:block;margin:0 auto 28px}
+    .baixar .lead{margin-left:auto;margin-right:auto}
+    .baixar .botoes{display:flex;flex-direction:column;gap:12px;width:100%;max-width:340px;margin:28px auto 0}
+    .baixar .status{margin-top:20px;font-size:14px;color:var(--ink-2)}
+  </style>
+</head>
+<body>
+<main class="baixar">
+  <div class="wrap">
+    <img class="logo" src="/assets/logo.png" alt="+Tennis" width="150" height="50">
+    <h1 class="display">Baixe o +Tennis</h1>
+    <p class="lead">Parceiros para jogar, torneios, quadras, professores e ranking ELO. Grátis para começar.</p>
+
+    <div class="botoes">
+      <a class="store grande" id="loja-ios" href="https://apps.apple.com/br/app/tennis/id6757941159" rel="noopener" aria-label="Baixar na App Store">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>
+        <span><small>Baixe na</small><strong>App Store</strong></span></a>
+      <a class="store grande alt" id="loja-android" href="https://play.google.com/store/apps/details?id=com.aptusesportes.tennisapp" rel="noopener" aria-label="Baixar no Google Play">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 20.5v-17c0-.59.34-1.11.84-1.35L13.69 12 3.84 21.85A1.5 1.5 0 0 1 3 20.5zM16.81 15.12 6.05 21.34l8.49-8.49 2.27 2.27zm3.35-4.31c.34.27.59.69.59 1.19s-.22.9-.57 1.18l-2.29 1.32-2.5-2.49 2.5-2.5 2.27 1.3zM6.05 2.66l10.76 6.22-2.27 2.27-8.49-8.49z"/></svg>
+        <span><small>Baixe no</small><strong>Google Play</strong></span></a>
+    </div>
+    <p class="status" id="status" aria-live="polite"></p>
+  </div>
+</main>
+
+<script>
+  // Celular: abre direto a loja certa. Computador: fica nesta página com os dois botões.
+  (function () {
+    var ua = navigator.userAgent || "";
+    var ehIpadNovo = /Macintosh/.test(ua) && navigator.maxTouchPoints > 1;
+    var destino = null;
+    if (/iPhone|iPad|iPod/.test(ua) || ehIpadNovo) destino = document.getElementById("loja-ios").href;
+    else if (/Android/.test(ua)) destino = document.getElementById("loja-android").href;
+    if (destino) {
+      document.getElementById("status").textContent = "Abrindo a loja do seu celular…";
+      window.location.replace(destino);
+    }
+  })();
+</script>
+</body>
+</html>
